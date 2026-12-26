@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Gateway · Admin</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">M</span><div><strong>Muse Gateway</strong><small>LOCAL ADMIN</small></div></div><span class="tag">127.0.0.1</span></header>
+<main>
+  <section id="auth" class="panel auth">
+    <h1>Kết nối quản trị</h1><p>Đọc file <code>data/admin.token</code> trong thư mục Gateway rồi nhập token. Token chỉ lưu trong phiên trình duyệt.</p>
+    <form id="auth-form"><label>Admin token<input type="password" id="token" autocomplete="off" required></label><button class="primary">Kết nối</button></form>
+  </section>
+  <div id="app" hidden>
+    <div class="heading"><div><h1>Quản lý Muse Gateway</h1><p>Đăng nhập, quản lý phiên và kiểm thử API.</p></div><div class="actions"><button id="refresh">Cập nhật</button><button id="logout">Đăng xuất</button></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="notice" id="config-note"></div>
+    <section class="panel">
+      <div class="panel-head"><h2>Tài khoản Muse</h2><div class="actions"><button id="import-btn">Import email</button><button id="add-btn" class="primary">Thêm tài khoản</button></div></div>
+      <div id="accounts"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Gửi yêu cầu tạo ảnh / video</h2><span class="tag">Muse Chat</span></div>
+      <form id="job-form" class="form-grid">
+        <label>Tài khoản<select name="account_id" id="account-select" required></select></label>
+        <label>Loại đầu ra<select name="kind" id="kind"><option value="image">Ảnh AI</option><option value="video">Video AI</option></select></label>
+        <label class="span">Prompt<textarea name="prompt" rows="4" required placeholder="Mô tả ảnh hoặc video cần tạo"></textarea></label>
+        <label class="span">Ảnh tham chiếu (tùy chọn)<input name="images" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+        <label>Tỷ lệ mong muốn<select name="ratio"><option value="">Mặc định engine</option><option>9:16</option><option>16:9</option><option>1:1</option></select></label>
+        <label>Thời lượng video mong muốn<input name="duration" type="number" min="1" max="60" placeholder="Mặc định engine" id="duration" disabled></label>
+        <button class="primary span" id="submit-job">Gửi job</button>
+      </form>
+    </section>
+    <section class="panel"><div class="panel-head"><h2>Lịch sử job</h2><span class="tag" id="job-count">0 job</span></div><div id="jobs"></div></section>
+    <footer>API documentation: <a href="/docs" target="_blank" rel="noopener">Swagger</a>. Chỉ mở Gateway cho quản trị viên cục bộ.</footer>
+  </div>
+</main>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="dialog"><div class="panel-head"><h2 id="dialog-title"></h2><button id="close-dialog" type="button">Đóng</button></div><div id="dialog-body"></div></dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

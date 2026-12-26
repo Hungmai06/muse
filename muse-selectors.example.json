@@ -1,0 +1,51 @@
+{
+  "auth_url": "https://muse.ai/",
+  "workspace_url": "https://muse.ai/",
+  "provider_hosts": [
+    "muse.ai",
+    "www.muse.ai"
+  ],
+  "media_hosts": [
+    "muse.ai",
+    "www.muse.ai"
+  ],
+  "ready_selector": "textarea[aria-label=\"Message\"]",
+  "login_required_selector": "",
+  "security_challenge_selector": "",
+  "limit_selector": "",
+  "login_button_selector": "",
+  "email_selector": "",
+  "email_next_selector": "",
+  "password_selector": "",
+  "password_submit_selector": "",
+  "otp_selector": "",
+  "otp_submit_selector": "",
+  "chromium_executable": "",
+  "generation_headless": false,
+  "max_media_mb": 100,
+  "image": {
+    "page_url": "https://muse.ai/",
+    "prompt_selector": "textarea[aria-label=\"Message\"]",
+    "submit_selector": "button[aria-label=\"Send\"]",
+    "reference_selector": "input[type=\"file\"]",
+    "result_selector": "",
+    "result_attribute": "src",
+    "ratio_selector": "",
+    "error_selector": "",
+    "limit_selector": "",
+    "seconds": 240
+  },
+  "video": {
+    "page_url": "https://muse.ai/",
+    "prompt_selector": "textarea[aria-label=\"Message\"]",
+    "submit_selector": "button[aria-label=\"Send\"]",
+    "reference_selector": "input[type=\"file\"]",
+    "result_selector": "",
+    "result_attribute": "src",
+    "ratio_selector": "",
+    "duration_selector": "",
+    "error_selector": "",
+    "limit_selector": "",
+    "seconds": 600
+  }
+}
